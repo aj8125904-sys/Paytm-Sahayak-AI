@@ -1,0 +1,6 @@
+{
+  "name": "Paytm Sahayak AI",
+  "description": "Security-first UPI super-app prototype featuring Mobile SMS OTP authentication, air-gapped PIN entry, deterministic fraud risk scoring, MDR fee calculation, QR tamper verification, multilingual voice assistant, and merchant analytics.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

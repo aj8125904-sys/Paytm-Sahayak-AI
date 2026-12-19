@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand Palette */
+  --color-rakshak-navy: #002D62;
+  --color-rakshak-navy-deep: #001B3D;
+  --color-rakshak-blue: #0066CC;
+  --color-rakshak-cyan: #00B9F5;
+  --color-rakshak-cyan-glow: #62CFFF;
+  --color-rakshak-violet: #9681FF;
+
+  /* Semantic surfaces */
+  --color-surface-light: #FFFFFF;
+  --color-canvas-light: #F4F6F8;
+  --color-canvas-dark: #070A12;
+  --color-surface-dark: #101522;
+  --color-elevated-dark: #151C2C;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background-color: #F4F6F8;
+    color: #0F172A;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark body {
+    background-color: #070A12;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Hide scrollbars cleanly on horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle glass card highlight for dark mode */
+.dark-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(98, 207, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(98, 207, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Scanline pulse animation for QR beam preview */
+@keyframes scanBeam {
+  0%, 100% { transform: translateY(0%); opacity: 0.85; }
+  50% { transform: translateY(100%); opacity: 1; }
+}
+.animate-scan-beam {
+  animation: scanBeam 2.4s ease-in-out infinite;
+}
+
+/* Audio wave pulse */
+@keyframes pulseBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
